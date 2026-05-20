@@ -1,4 +1,4 @@
-.node_modules/
+node_modules/
 dist/
 build/
 .env
@@ -26,3 +26,4 @@ coverage/
 logs/
 npm-debug.log*
 node_modules
+package-lock.json
