@@ -95,8 +95,12 @@ describe("Authentication Integration Tests", () => {
 
   describe("Session Management", () => {
     test("should issue JWT token on successful login", () => {
-      const token =
-        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U";
+      const jwt = require("jsonwebtoken");
+      const token = jwt.sign(
+        { id: testUser._id, role: "user" },
+        process.env.JWT_SECRET || "test-secret-key",
+        { expiresIn: "1h" },
+      );
 
       expect(token).toBeDefined();
       expect(typeof token).toBe("string");

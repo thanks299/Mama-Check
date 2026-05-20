@@ -445,7 +445,10 @@ const messageTemplates = [
 
 // Default admin user
 const createAdminUser = async () => {
-  const adminPassword = await bcrypt.hash("Admin@123", 10);
+  const adminPassword = await bcrypt.hash(
+    process.env.SEED_ADMIN_PASSWORD || "Admin@123",
+    10,
+  );
 
   const admin = {
     name: "System Administrator",
@@ -470,7 +473,10 @@ const createAdminUser = async () => {
 
 // Default CHEW user for testing
 const createTestCHEW = async () => {
-  const chewPassword = await bcrypt.hash("Chew@123", 10);
+  const chewPassword = await bcrypt.hash(
+    process.env.SEED_CHEW_PASSWORD || "Chew@123",
+    10,
+  );
 
   const chew = {
     name: "Test CHEW Worker",
@@ -532,18 +538,18 @@ async function seedDatabase() {
 
     // Create admin user
     const admin = await createAdminUser();
-    logger.log(`✅ Admin user created: ${admin.phone} (Password: Admin@123)`);
+    logger.log(`✅ Admin user created: ${admin.phone} (Password: ${process.env.SEED_ADMIN_PASSWORD || "Admin@123"})`);
 
     // Create test CHEW
     const testCHEW = await createTestCHEW();
-    logger.log(`✅ Test CHEW created: ${testCHEW.phone} (Password: Chew@123)`);
+    logger.log(`✅ Test CHEW created: ${testCHEW.phone} (Password: ${process.env.SEED_CHEW_PASSWORD || "Chew@123"})`);
 
     // Print summary
     logger.log("\n📊 SEEDING COMPLETE!");
     logger.log("=".repeat(50));
     logger.log(`📝 Message Templates: ${insertedTemplates.length}`);
-    logger.log(`👤 Admin User: ${admin.phone} / Admin@123`);
-    logger.log(`👤 Test CHEW: ${testCHEW.phone} / Chew@123`);
+    logger.log(`👤 Admin User: ${admin.phone} / ${process.env.SEED_ADMIN_PASSWORD || "Admin@123"}`);
+    logger.log(`👤 Test CHEW: ${testCHEW.phone} / ${process.env.SEED_CHEW_PASSWORD || "Chew@123"}`);
     logger.log(`🏥 CHEW Registration Code: CHWTEST001`);
     logger.log("=".repeat(50));
     logger.log("\n🚀 You can now start the server with: npm run dev");

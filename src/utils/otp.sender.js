@@ -6,6 +6,7 @@ const TERMII_SENDER_ID = process.env.TERMII_SENDER_ID || "MamaCheck";
 const TERMII_BASE_URL = process.env.TERMII_BASE_URL || "https://api.termii.com";
 
 export const sendOTP = async (phone) => {
+  let otp;
   try {
     // Format phone number (ensure it's in international format)
     let formattedPhone = phone;

@@ -4,6 +4,7 @@ import MessageQueue from "../models/MessageQueue.js";
 import MessagingService from "../services/messagingService.js";
 import SystemEvent from "../models/SystemEvent.js";
 import logger from "../utils/logger.js";
+import DangerReport from "../models/DangerReport.js";
 
 class WeeklyCheckinScheduler {
   constructor() {

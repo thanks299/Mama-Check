@@ -7,6 +7,7 @@ import MessageQueue from "../models/MessageQueue.js";
 import MessagingService from "./messagingService.js";
 import logger from "../utils/logger.js";
 import crypto from "node:crypto";
+import mongoose from "mongoose";
 
 class CHEWService {
   constructor() {
@@ -883,7 +884,7 @@ class CHEWService {
   /**
    * Helper: Get daily trend
    */
-  async getDailyTrend(chewId, startDate) {
+  async getDailyTrend(chewId, _startDate) {
     const days = [];
     const daysToShow = 14;
 

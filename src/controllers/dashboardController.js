@@ -729,11 +729,12 @@ class DashboardController {
 
   async getDailyTrend(chewId, startDate) {
     const days = [];
-    const daysToShow = 14;
+    const current = new Date(startDate);
+    const today = new Date();
+    today.setHours(23, 59, 59, 999);
 
-    for (let i = daysToShow; i >= 0; i--) {
-      const date = new Date();
-      date.setDate(date.getDate() - i);
+    while (current <= today) {
+      const date = new Date(current);
       date.setHours(0, 0, 0, 0);
 
       const nextDate = new Date(date);
@@ -756,6 +757,8 @@ class DashboardController {
           triageOutcome: "RED",
         }),
       });
+
+      current.setDate(current.getDate() + 1); // move to next day
     }
 
     return days;
