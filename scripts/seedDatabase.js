@@ -538,18 +538,18 @@ async function seedDatabase() {
 
     // Create admin user
     const admin = await createAdminUser();
-    logger.log(`✅ Admin user created: ${admin.phone} (Password: ${process.env.SEED_ADMIN_PASSWORD || "Admin@123"})`);
+    logger.log(`✅ Admin user created: ${admin.phone}`);
 
     // Create test CHEW
     const testCHEW = await createTestCHEW();
-    logger.log(`✅ Test CHEW created: ${testCHEW.phone} (Password: ${process.env.SEED_CHEW_PASSWORD || "Chew@123"})`);
+    logger.log(`✅ Test CHEW created: ${testCHEW.phone}`);
 
     // Print summary
     logger.log("\n📊 SEEDING COMPLETE!");
     logger.log("=".repeat(50));
     logger.log(`📝 Message Templates: ${insertedTemplates.length}`);
-    logger.log(`👤 Admin User: ${admin.phone} / ${process.env.SEED_ADMIN_PASSWORD || "Admin@123"}`);
-    logger.log(`👤 Test CHEW: ${testCHEW.phone} / ${process.env.SEED_CHEW_PASSWORD || "Chew@123"}`);
+    logger.log(`👤 Admin User: ${admin.phone}`);
+    logger.log(`👤 Test CHEW: ${testCHEW.phone}`);
     logger.log(`🏥 CHEW Registration Code: CHWTEST001`);
     logger.log("=".repeat(50));
     logger.log("\n🚀 You can now start the server with: npm run dev");

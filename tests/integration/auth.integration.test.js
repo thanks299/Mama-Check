@@ -1,4 +1,5 @@
 import { describe, test, expect, beforeEach, afterEach } from "@jest/globals";
+import jwt from "jsonwebtoken";
 
 describe("Authentication Integration Tests", () => {
   let testUser = null;
@@ -95,16 +96,14 @@ describe("Authentication Integration Tests", () => {
 
   describe("Session Management", () => {
     test("should issue JWT token on successful login", () => {
-      const jwt = require("jsonwebtoken");
-      const token = jwt.sign(
-        { id: testUser._id, role: "user" },
-        process.env.JWT_SECRET || "test-secret-key",
-        { expiresIn: "1h" },
-      );
+      const secret = process.env.JWT_SECRET || "test-secret-key";
+      const token = jwt.sign({ id: "test-user-id", role: "user" }, secret, {
+        expiresIn: "1h",
+      });
 
       expect(token).toBeDefined();
       expect(typeof token).toBe("string");
-      expect(token.split(".")).toHaveLength(3); // JWT has 3 parts
+      expect(token.split(".")).toHaveLength(3);
     });
 
     test("should refresh token when expired", () => {
